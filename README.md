@@ -1,4 +1,4 @@
-# PAT Library Manager — MVP 0.1
+# PAT Library Manager — MVP 1.0
 
 ## Лицензия / License
 
