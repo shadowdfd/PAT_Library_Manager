@@ -227,6 +227,7 @@
     "File changed": "File changed",
     "The file was changed or deleted by another application. Overwrite it?": "The file was changed or deleted by another application. Overwrite it?",
     "Could not save file": "Could not save file",
+    "{0}\nWindows-1251 cannot encode some characters. Replace unsupported characters and try again.": "{0}\nWindows-1251 cannot encode some characters. Replace unsupported characters and try again.",
     "{0}\nIf the encoding fails, save a copy using “Save as…”.": "{0}\nIf the encoding fails, save a copy using “Save as…”.",
     "Definition error": "Definition error",
     "No geometry": "No geometry",

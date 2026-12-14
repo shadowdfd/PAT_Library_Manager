@@ -532,6 +532,10 @@ class ResourceEditor(QDialog):
                         return False
             encoding = 'utf-8' if save_as and path != self.path else self.encoding
             text = self.text.toPlainText()
+            # AutoCAD text resources with Cyrillic must use Windows-1251,
+            # including new copies and files originally opened as UTF-8.
+            if kind in ('pat', 'lin') and re.search(r'[\u0400-\u052f]', text):
+                encoding = 'cp1251'
             # Preserve CRLF when editing an existing Windows resource file.
             if self.original_bytes and b'\r\n' in self.original_bytes:
                 text = text.replace('\n', '\r\n')
@@ -545,8 +549,11 @@ class ResourceEditor(QDialog):
             if not output.commit():
                 raise OSError(output.errorString())
         except (OSError, UnicodeError) as exc:
-            QMessageBox.warning(self, tr('Could not save file'),
-                                tr('{0}\nIf the encoding fails, save a copy using “Save as…”.', exc))
+            if isinstance(exc, UnicodeError) and encoding == 'cp1251':
+                message = tr('{0}\nWindows-1251 cannot encode some characters. Replace unsupported characters and try again.', exc)
+            else:
+                message = tr('{0}\nIf the encoding fails, save a copy using “Save as…”.', exc)
+            QMessageBox.warning(self, tr('Could not save file'), message)
             return False
         self.path, self.original_bytes, self.encoding = path, data, encoding
         self.text.document().setModified(False)

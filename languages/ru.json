@@ -227,6 +227,7 @@
     "File changed": "Файл изменён",
     "The file was changed or deleted by another application. Overwrite it?": "Файл изменён или удалён другим приложением. Перезаписать?",
     "Could not save file": "Не удалось сохранить файл",
+    "{0}\nWindows-1251 cannot encode some characters. Replace unsupported characters and try again.": "{0}\nНекоторые символы нельзя записать в Windows-1251. Замените неподдерживаемые символы и повторите сохранение.",
     "{0}\nIf the encoding fails, save a copy using “Save as…”.": "{0}\nПри ошибке кодировки сохраните копию через «Сохранить как…».",
     "Definition error": "Ошибка определения",
     "No geometry": "Нет геометрии",

@@ -1178,6 +1178,9 @@ class MainWindow(QMainWindow):
             if pattern.errors:
                 label = "⚠ " + label
             item = QListWidgetItem(label)
+            # Keep tile geometry independent of placeholder/thumbnail icon sizes.
+            # Async icon updates otherwise leave stale positions in IconMode.
+            item.setSizeHint(self.gallery.gridSize())
             item.setData(Qt.ItemDataRole.UserRole, pattern)
             tooltip = f"{pattern.name}\n{pattern.description}\n{pattern.source}"
             if pattern.errors:
@@ -1223,6 +1226,7 @@ class MainWindow(QMainWindow):
         self.thumbnail_queue.clear()
         for index in range(self.gallery.count()):
             item = self.gallery.item(index)
+            item.setSizeHint(self.gallery.gridSize())
             pattern = item.data(Qt.ItemDataRole.UserRole)
             icon = self.thumbnail_cache.get(self.thumbnail_key(pattern))
             item.setIcon(icon if icon is not None else self.resource_icon(pattern))
