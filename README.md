@@ -14,7 +14,7 @@ their own licenses; see the notices and source instructions linked above.
 
 Самостоятельный просмотрщик и каталогизатор штриховок, типов линий и форм AutoCAD (PAT, LIN, SHP и SHX) на Python + PySide6.
 
-![Interface](screenshots/screenshot.png) 
+![Interface](screenshots/screenshot1.png) 
 
 ## Возможности MVP
 - Подключение папки с `.pat` через кнопку «Добавить папку».
